@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        WhatsApp Sticker Gallery
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/gallery.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- ====================================================== -->
+    <!-- DEVICE CONNECTION PANEL -->
+    <!-- ====================================================== -->
+
+<section class="pair-panel">
+
+    <h2>
+        Android Device
+    </h2>
+
+    <div class="pair-fields">
+
+        <input
+            id="ip"
+            placeholder="192.168.1.4"
+        >
+
+        <input
+            id="pair-port"
+            placeholder="Pair port"
+        >
+
+        <input
+            id="pair-code"
+            placeholder="Pair code"
+        >
+
+        <input
+            id="port"
+            placeholder="Connect port"
+        >
+
+    </div>
+
+    <div class="pair-buttons">
+
+        <button id="pair-btn">
+            Pair Device
+        </button>
+
+        <button id="connect-btn">
+            Connect Device
+        </button>
+
+        <button id="start-monitor-btn">
+            Start Monitoring
+        </button>
+
+        <button id="stop-monitor-btn">
+            Stop Monitoring
+        </button>
+
+    </div>
+
+    <div id="connection-status">
+        🟡 Checking ADB...
+    </div>
+
+</section>
+
+
+    <!-- ====================================================== -->
+    <!-- STICKER PACK PANEL -->
+    <!-- ====================================================== -->
+
+    <section class="pack-panel">
+
+        <h2>
+            Sticker Packs
+        </h2>
+
+        <div class="pack-create-row">
+
+            <input
+                id="new-pack-name"
+                placeholder="New pack name"
+            >
+
+            <button id="create-pack-btn">
+                Create Pack
+            </button>
+
+        </div>
+
+        <div class="pack-select-row">
+
+            <label for="pack-select">
+                Active Pack:
+            </label>
+
+            <select id="pack-select"></select>
+
+        </div>
+
+        <div id="selected-pack-info">
+            Loading packs...
+        </div>
+
+        <div
+            id="pack-list"
+            class="pack-list"
+        ></div>
+        
+
+    </section>
+
+
+    <!-- ====================================================== -->
+    <!-- HEADER -->
+    <!-- ====================================================== -->
+
+    <header>
+
+        <h1>
+            WhatsApp Sticker Gallery
+        </h1>
+
+        <div class="subtitle">
+            Choose an active sticker pack, then click Download/Add on stickers.
+            If no pack exists, stickers go into the default pack.
+        </div>
+
+        <div class="batch-bar">
+
+            <!-- ===================================== -->
+            <!-- FULL FEED CONTROLS -->
+            <!-- ===================================== -->
+
+            <div id="full-feed-controls">
+
+                <button data-filter="all">
+                    All
+                </button>
+
+                <button data-filter="animated_sticker">
+                    Animated
+                </button>
+
+                <button data-filter="static_sticker">
+                    Static
+                </button>
+
+                <button data-filter="png_asset">
+                    PNG Assets
+                </button>
+
+                <button data-filter="icon_or_preview">
+                    Icons/Previews
+                </button>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- PACK FEED CONTROLS -->
+            <!-- ===================================== -->
+
+            <div id="pack-feed-controls">
+
+                <button id="view-feed-btn">
+                    View Full Feed
+                </button>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- COMMON BUTTONS -->
+            <!-- ===================================== -->
+
+            <button id="select-visible-btn">
+                Select Visible
+            </button>
+
+            <button id="deselect-visible-btn">
+                Deselect Visible
+            </button>
+
+            <button
+                id="add-selected-btn"
+                class="batch-btn"
+            >
+                Add Selected to Pack
+            </button>
+
+            <div
+                class="folder-info"
+                id="folderInfo"
+            >
+                Loading...
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ====================================================== -->
+    <!-- GALLERY -->
+    <!-- ====================================================== -->
+
+    <main
+        class="grid"
+        id="gallery-grid"
+    >
+
+        <div class="loading">
+            Loading stickers...
+        </div>
+
+    </main>
+
+
+    <!-- ====================================================== -->
+    <!-- SCRIPTS -->
+    <!-- ====================================================== -->
+
+    <script
+        type="module"
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+</body>
+</html>
